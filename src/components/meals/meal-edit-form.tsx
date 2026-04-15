@@ -51,7 +51,7 @@ export function MealEditForm({ initialData, imageUrl, aiResponse, onSuccess }: M
           </div>
           <div className="space-y-2">
             <Label>Tipe</Label>
-            <Select value={mealType} onValueChange={setMealType}>
+            <Select value={mealType} onValueChange={(value) => { if (value) setMealType(value); }}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="breakfast">Sarapan</SelectItem>
