@@ -18,6 +18,7 @@ export default async function BodyLogPage() {
   const bodyLogs = (logs ?? []) as BodyLog[];
   const lastHeight = bodyLogs[0]?.height_cm;
 
+  
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Berat Badan</h1>
