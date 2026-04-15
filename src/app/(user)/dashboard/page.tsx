@@ -13,9 +13,12 @@ export default async function DashboardPage() {
   const { data: { user } } = await supabase.auth.getUser();
   const userId = user!.id;
 
-  const today = new Date().toISOString().split("T")[0];
-  const startOfDay = `${today}T00:00:00`;
-  const endOfDay = `${today}T23:59:59`;
+  // Use Asia/Jakarta timezone for "today" calculation
+  const now = new Date();
+  const jakartaDate = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Jakarta" }));
+  const today = jakartaDate.toISOString().split("T")[0];
+  const startOfDay = `${today}T00:00:00+07:00`;
+  const endOfDay = `${today}T23:59:59+07:00`;
 
   const [bodyLogsRes, goalRes, todayMealsRes, recentMealsRes, todayExercisesRes] = await Promise.all([
     supabase.from("body_logs").select("*").eq("user_id", userId).order("logged_at", { ascending: false }).limit(30),
@@ -39,11 +42,11 @@ export default async function DashboardPage() {
   // Calculate streak: count consecutive days with at least 1 log
   let streak = 0;
   for (let i = 0; i < 365; i++) {
-    const date = new Date();
+    const date = new Date(jakartaDate);
     date.setDate(date.getDate() - i);
     const dateStr = date.toISOString().split("T")[0];
-    const dayStart = `${dateStr}T00:00:00`;
-    const dayEnd = `${dateStr}T23:59:59`;
+    const dayStart = `${dateStr}T00:00:00+07:00`;
+    const dayEnd = `${dateStr}T23:59:59+07:00`;
 
     const [meals, exercises, bodyLogCheck] = await Promise.all([
       supabase.from("meals").select("id", { count: "exact", head: true }).eq("user_id", userId).gte("logged_at", dayStart).lte("logged_at", dayEnd),

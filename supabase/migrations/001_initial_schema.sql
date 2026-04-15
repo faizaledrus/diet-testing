@@ -95,6 +95,15 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
 
+-- Helper function to check admin role (security definer bypasses RLS)
+create or replace function public.is_admin()
+returns boolean as $$
+  select exists (
+    select 1 from public.profiles
+    where id = auth.uid() and role = 'admin'
+  );
+$$ language sql security definer;
+
 -- Row Level Security
 
 -- Profiles
@@ -110,12 +119,7 @@ create policy "Users can update own profile"
 
 create policy "Admins can view all profiles"
   on public.profiles for select
-  using (
-    exists (
-      select 1 from public.profiles
-      where id = auth.uid() and role = 'admin'
-    )
-  );
+  using (public.is_admin());
 
 -- Goals
 alter table public.goals enable row level security;
@@ -126,12 +130,7 @@ create policy "Users can manage own goals"
 
 create policy "Admins can view all goals"
   on public.goals for select
-  using (
-    exists (
-      select 1 from public.profiles
-      where id = auth.uid() and role = 'admin'
-    )
-  );
+  using (public.is_admin());
 
 -- Body logs
 alter table public.body_logs enable row level security;
@@ -142,12 +141,7 @@ create policy "Users can manage own body_logs"
 
 create policy "Admins can view all body_logs"
   on public.body_logs for select
-  using (
-    exists (
-      select 1 from public.profiles
-      where id = auth.uid() and role = 'admin'
-    )
-  );
+  using (public.is_admin());
 
 -- Meals
 alter table public.meals enable row level security;
@@ -158,12 +152,7 @@ create policy "Users can manage own meals"
 
 create policy "Admins can view all meals"
   on public.meals for select
-  using (
-    exists (
-      select 1 from public.profiles
-      where id = auth.uid() and role = 'admin'
-    )
-  );
+  using (public.is_admin());
 
 -- Exercises
 alter table public.exercises enable row level security;
@@ -174,12 +163,7 @@ create policy "Users can manage own exercises"
 
 create policy "Admins can view all exercises"
   on public.exercises for select
-  using (
-    exists (
-      select 1 from public.profiles
-      where id = auth.uid() and role = 'admin'
-    )
-  );
+  using (public.is_admin());
 
 -- Daily logs
 alter table public.daily_logs enable row level security;
@@ -190,12 +174,7 @@ create policy "Users can manage own daily_logs"
 
 create policy "Admins can view all daily_logs"
   on public.daily_logs for select
-  using (
-    exists (
-      select 1 from public.profiles
-      where id = auth.uid() and role = 'admin'
-    )
-  );
+  using (public.is_admin());
 
 -- Storage bucket for meal images
 insert into storage.buckets (id, name, public)
