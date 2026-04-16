@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { addMeal } from "@/actions/meals";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -24,17 +24,8 @@ export function MealEditForm({ initialData, imageUrl, aiResponse, onSuccess }: M
   async function handleSubmit(formData: FormData) {
     setLoading(true);
     setError(null);
-    formData.set("meal_type", mealType);
-    if (imageUrl) formData.set("image_url", imageUrl);
-    if (aiResponse) formData.set("ai_response", JSON.stringify(aiResponse));
-    const result = await addMeal(formData);
-    if (result?.error) {
-      setError(result.error);
-      setLoading(false);
-    } else {
-      onSuccess?.();
-      setLoading(false);
-    }
+    alert("Mode demo — data tidak disimpan");
+    setLoading(false);
   }
 
   return (

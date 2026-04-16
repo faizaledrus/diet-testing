@@ -1,6 +1,6 @@
 "use client";
 
-import { deleteExercise } from "@/actions/exercises";
+
 import { Button } from "@/components/ui/button";
 import type { Exercise } from "@/types";
 import { format } from "date-fns";
@@ -23,7 +23,7 @@ export function ExerciseList({ exercises }: { exercises: Exercise[] }) {
           </div>
           <div className="flex items-center gap-4">
             <p className="font-bold text-orange-600">-{ex.calories_burned} kcal</p>
-            <Button variant="ghost" size="sm" className="text-red-500" onClick={() => deleteExercise(ex.id)}>Hapus</Button>
+            <Button variant="ghost" size="sm" className="text-red-500" onClick={() => alert("Mode demo — data tidak bisa dihapus")}>Hapus</Button>
           </div>
         </div>
       ))}

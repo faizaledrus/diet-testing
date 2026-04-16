@@ -6,7 +6,7 @@ export default function LandingPage() {
     <div className="min-h-screen bg-dark text-white">
       <nav className="flex items-center justify-between p-6 max-w-6xl mx-auto">
         <h1 className="text-2xl font-bold">
-          <span className="text-primary">Diet</span>Track
+          <span className="text-primary">DIET</span> SEKARANG
         </h1>
         <div className="flex gap-3">
           <Link href="/login">
@@ -50,7 +50,7 @@ export default function LandingPage() {
       </section>
 
       <footer className="border-t border-white/10 py-8 text-center text-white/40 text-sm">
-        © 2026 DietTrack. All rights reserved.
+        © 2026 DIET SEKARANG. All rights reserved.
       </footer>
     </div>
   );

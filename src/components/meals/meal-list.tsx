@@ -1,6 +1,6 @@
 "use client";
 
-import { deleteMeal } from "@/actions/meals";
+
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import type { Meal } from "@/types";
@@ -42,7 +42,7 @@ export function MealList({ meals }: { meals: Meal[] }) {
               <p className="font-bold">{meal.calories} kcal</p>
               <p className="text-xs text-muted-foreground">P:{meal.protein}g · C:{meal.carbs}g · F:{meal.fat}g</p>
             </div>
-            <Button variant="ghost" size="sm" className="text-red-500" onClick={() => deleteMeal(meal.id)}>Hapus</Button>
+            <Button variant="ghost" size="sm" className="text-red-500" onClick={() => alert("Mode demo — data tidak bisa dihapus")}>Hapus</Button>
           </div>
         </div>
       ))}

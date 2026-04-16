@@ -1,6 +1,6 @@
 "use client";
 
-import { deleteBodyLog } from "@/actions/body-logs";
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { BodyLog } from "@/types";
@@ -24,7 +24,7 @@ export function BodyLogList({ logs }: { logs: BodyLog[] }) {
                     {log.height_cm} cm · {format(new Date(log.logged_at), "dd MMM yyyy, HH:mm", { locale: id })}
                   </p>
                 </div>
-                <Button variant="ghost" size="sm" className="text-red-500 hover:text-red-700" onClick={() => deleteBodyLog(log.id)}>
+                <Button variant="ghost" size="sm" className="text-red-500 hover:text-red-700" onClick={() => alert("Mode demo — data tidak bisa dihapus")}>
                   Hapus
                 </Button>
               </div>

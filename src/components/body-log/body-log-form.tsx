@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { addBodyLog } from "@/actions/body-logs";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -14,8 +14,7 @@ export function BodyLogForm({ lastHeight }: { lastHeight?: number }) {
   async function handleSubmit(formData: FormData) {
     setLoading(true);
     setError(null);
-    const result = await addBodyLog(formData);
-    if (result?.error) setError(result.error);
+    alert("Mode demo — data tidak disimpan");
     setLoading(false);
   }
 

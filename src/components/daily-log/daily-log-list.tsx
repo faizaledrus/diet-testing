@@ -1,6 +1,6 @@
 "use client";
 
-import { deleteDailyLog } from "@/actions/daily-logs";
+
 import { Button } from "@/components/ui/button";
 import type { DailyLog } from "@/types";
 import { format } from "date-fns";
@@ -24,7 +24,7 @@ export function DailyLogList({ logs }: { logs: DailyLog[] }) {
               <p className="font-semibold">{format(new Date(log.date), "dd MMMM yyyy", { locale: id })}</p>
               {log.mood && <span className="text-sm text-muted-foreground">({moodEmoji[log.mood]})</span>}
             </div>
-            <Button variant="ghost" size="sm" className="text-red-500" onClick={() => deleteDailyLog(log.id)}>Hapus</Button>
+            <Button variant="ghost" size="sm" className="text-red-500" onClick={() => alert("Mode demo — data tidak bisa dihapus")}>Hapus</Button>
           </div>
           {log.notes && <p className="text-sm text-muted-foreground">{log.notes}</p>}
           {log.water_ml && <p className="text-xs text-blue-500 mt-1">{log.water_ml} ml air</p>}

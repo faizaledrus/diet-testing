@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { upsertGoal } from "@/actions/goals";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -13,7 +13,7 @@ export function GoalForm({ currentGoal }: { currentGoal: Goal | null }) {
 
   async function handleSubmit(formData: FormData) {
     setLoading(true);
-    await upsertGoal(formData);
+    alert("Mode demo — data tidak disimpan");
     setLoading(false);
   }
 

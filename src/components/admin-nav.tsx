@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { logout } from "@/actions/auth";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -17,7 +16,7 @@ export function AdminNav() {
     <aside className="fixed left-0 top-0 h-full w-64 bg-dark text-white flex flex-col z-50">
       <div className="p-6 border-b border-white/10">
         <h1 className="text-xl font-bold">
-          <span className="text-primary">Diet</span>Track
+          <span className="text-primary">DIET</span> SEKARANG
           <span className="text-xs ml-2 bg-primary text-dark px-2 py-0.5 rounded">Admin</span>
         </h1>
       </div>
@@ -39,11 +38,11 @@ export function AdminNav() {
         ))}
       </nav>
       <div className="p-4 border-t border-white/10">
-        <form action={logout}>
-          <Button type="submit" variant="ghost" className="w-full justify-start text-white/70 hover:text-white hover:bg-white/10">
+        <Link href="/login">
+          <Button variant="ghost" className="w-full justify-start text-white/70 hover:text-white hover:bg-white/10">
             🚪 Keluar
           </Button>
-        </form>
+        </Link>
       </div>
     </aside>
   );

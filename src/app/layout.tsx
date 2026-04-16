@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "DietTrack - Smart Diet Tracking Platform",
-  description: "Track your diet and nutrition with AI-powered food analysis",
+  title: "DIET SEKARANG - Platform Diet Tracking",
+  description: "Pantau diet kamu dengan AI. Track berat badan, kalori, dan olahraga.",
 };
 
 export default function RootLayout({

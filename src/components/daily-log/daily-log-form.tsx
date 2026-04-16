@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { upsertDailyLog } from "@/actions/daily-logs";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -19,9 +19,7 @@ export function DailyLogForm() {
   async function handleSubmit(formData: FormData) {
     setLoading(true);
     setError(null);
-    if (mood) formData.set("mood", mood);
-    const result = await upsertDailyLog(formData);
-    if (result?.error) setError(result.error);
+    alert("Mode demo — data tidak disimpan");
     setLoading(false);
   }
 

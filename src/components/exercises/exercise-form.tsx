@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { addExercise } from "@/actions/exercises";
+
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -14,8 +14,7 @@ export function ExerciseForm() {
   async function handleSubmit(formData: FormData) {
     setLoading(true);
     setError(null);
-    const result = await addExercise(formData);
-    if (result?.error) setError(result.error);
+    alert("Mode demo — data tidak disimpan");
     setLoading(false);
   }
 
